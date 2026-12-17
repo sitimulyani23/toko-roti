@@ -1,0 +1,20 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin REMAH</title>
+<style>
+body{margin:0;font:14px/1.6 system-ui,sans-serif;background:#f4f1ec;color:#2b211a;display:flex;flex-wrap:wrap}aside{background:#3b2a1a;color:#fff;padding:22px;min-width:180px;min-height:100vh}aside a{display:block;color:#f3d9b1;margin-top:10px}
+main{flex:1;padding:24px;min-width:300px}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.c{background:#fff;border-radius:12px;padding:16px;border-top:5px solid #2e9e5b;box-shadow:0 2px 8px #0001}.c.off{border-color:#c0392b}.c b{display:block;font-size:22px}
+button,input{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #c9b294;background:#fff;cursor:pointer;margin:0 6px 6px 0}.out{background:#fff;border-radius:12px;padding:14px;overflow:auto;max-height:420px}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:6px 10px;border-bottom:1px solid #eee}
+</style>
+<aside><h2>🥐 REMAH</h2>Dashboard Admin<a href="#status">Status shard</a><a href="#query">Query terdistribusi</a><a href="index.html">Ke toko</a></aside>
+<main><h2 id="status">Status shard</h2><div class="g" id="sh"></div><p><button onclick="load()">Muat ulang</button><button onclick="seed()">Isi ulang data awal (menghapus data)</button></p>
+<h2 id="query">Query terdistribusi</h2><p><input id="id" type="number" value="7" style="width:80px"><button onclick="q('/customers/'+id_.value,'Satu shard')">Satu shard</button><button onclick="q('/customers','Scatter-gather')">Scatter-gather</button><button onclick="q('/total-balance','Agregasi saldo')">Agregasi</button><button onclick="q('/stats','Sebaran data')">Sebaran</button><button onclick="q('/products','Produk (replikasi)')">Produk</button></p>
+<p id="msg">Pilih jenis query.</p><div class="out" id="out"></div></main>
+<script>
+const $=i=>document.getElementById(i),id_=$('id'),el=(t,x='',c='')=>{const e=document.createElement(t);e.textContent=x;e.className=c;return e};
+function show(d){if(d===null||typeof d!=='object')return el('span',d);const t=el('table'),a=Array.isArray(d);
+if(a&&d[0]&&typeof d[0]==='object'){const k=Object.keys(d[0]),h=t.insertRow();k.forEach(x=>h.append(el('th',x)));d.forEach(o=>{const r=t.insertRow();k.forEach(x=>r.insertCell().append(show(o[x])))})}
+else for(const[k,x]of Object.entries(d)){const r=t.insertRow();r.append(el('th',a?+k+1:k));r.insertCell().append(show(x))}return t}
+async function q(u,n){$('out').replaceChildren();try{const t=performance.now(),r=await fetch(u),d=await r.json();$('msg').textContent=n+' · status '+r.status+' · '+Math.round(performance.now()-t)+' ms';$('out').append(show(d))}catch(e){$('msg').textContent='Server tidak bisa dihubungi.'}}
+async function load(){try{const h=await(await fetch('/health')).json();$('sh').replaceChildren(...h.map(s=>{const c=el('div','',s.up?'c':'c off');c.append(el('span','Shard '+s.shard),el('b',s.up?'Hidup':'Mati'));return c}))}catch(e){$('sh').textContent='Server tidak bisa dihubungi.'}}
+async function seed(){const r=await fetch('/seed',{method:'POST'});$('msg').textContent=r.ok?'Data awal terisi.':'Gagal mengisi data (status '+r.status+').';load()}
+load();setInterval(load,5000);
+</script>

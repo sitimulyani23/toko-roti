@@ -1,0 +1,64 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>REMAH Bakery</title><style>@import url(https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700&display=swap);
+:root{--ink:#3a2314;--m:#8d735f;--a:#c2601f;--bg:#fbf5ec;--l:#eedfca}
+html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 90% 0,#fde3bf,transparent 35%),var(--bg);color:var(--ink);font:15px/1.6 'DM Sans',system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:'Playfair Display',Georgia,serif;line-height:1.2}.w{max-width:1100px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:#fffdf9ee;border-bottom:1px solid var(--l)}header .w{display:flex;flex-wrap:wrap;gap:20px;align-items:center;min-height:74px}
+.logo{margin-right:auto;font-size:24px;letter-spacing:.2em;color:var(--ink);text-decoration:none}header a:not(.logo):not(.btn){color:var(--m);text-decoration:none;font-weight:500}
+button,.btn{font:500 14px 'DM Sans',sans-serif;border:1px solid var(--l);border-radius:30px;background:#fff;color:var(--ink);padding:10px 20px;cursor:pointer;text-decoration:none;transition:.2s}
+button:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px #7a3b1233}.u{background:linear-gradient(120deg,#d9772b,#a8441d);color:#fff;border:0}
+input,select{font:inherit;border:1px solid var(--l);border-radius:12px;padding:9px 12px;background:#fff;color:inherit}
+.hero{margin-top:26px;border-radius:28px;padding:44px;color:#fff;background:linear-gradient(120deg,#3a2012,#7a3b17 60%,#c2702a);display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between;box-shadow:0 20px 40px #5a2a0c33;overflow:hidden}
+.hero h1{font-size:clamp(32px,5vw,52px);margin:6px 0;max-width:12em}.hero small{letter-spacing:.3em;opacity:.8}.big{font-size:130px;animation:f 4s ease-in-out infinite}@keyframes f{50%{transform:translateY(-14px) rotate(6deg)}}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.c{background:#fff;border:1px solid var(--l);border-radius:20px;padding:20px;box-shadow:0 8px 24px #7a3b120f;transition:.25s}
+.g .c:hover{transform:translateY(-4px)}.k{border-top:4px solid var(--a)}.k b{display:block;font-size:26px}.k span{color:var(--m)}
+.art{height:150px;border-radius:14px;display:grid;place-items:center;font-size:72px;background:radial-gradient(#ffe9c7,#f6cd93)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--l)}.scroll{overflow:auto;max-height:420px}
+h2{margin:44px 0 14px}.err{color:#c0392b}.on{background:var(--ink);color:#fff}
+dialog{border:0;margin:0 0 0 auto;height:100%;max-height:100%;width:min(390px,90%);padding:24px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#2a130766}
+#toast{position:fixed;right:20px;bottom:20px;background:var(--ink);color:#fff;border-radius:14px;padding:13px 18px}#toast:empty{display:none}footer{text-align:center;color:var(--m);padding:40px}
+[hidden]{display:none!important}</style>
+<header><div class="w"><a class="logo" href="#beranda">REMAH</a><a href="#katalog">Menu</a><a href="#transfer">Dompet</a><a href="#riwayat">Pesananku</a><label>ID <input id="who" type="number" min="1" value="7" style="width:64px" onchange="account()"></label><button onclick="cartBox.showModal()">🛒 <span id="count">0</span></button><a class="btn u" href="#admin">Dashboard Admin</a></div></header>
+<main class="w" id="shop"><section class="hero" id="beranda"><div><small>DIPANGGANG SETIAP PAGI</small><h1>Hangat dari oven, sampai ke mejamu.</h1><p>Sourdough, croissant, dan donat segar buatan hari ini.</p><a class="btn" href="#katalog">Lihat menu</a></div><div class="big">🥐</div></section>
+<section id="katalog"><h2>Menu hari ini</h2><div class="row"><input id="find" placeholder="Cari roti…" oninput="catalog()"><select id="sort" onchange="catalog()"><option value="id">Rekomendasi</option><option value="low">Termurah</option><option value="high">Termahal</option></select></div><div class="g" id="grid" style="margin-top:18px"></div></section>
+<section id="transfer"><h2>Kirim saldo</h2><div class="c row"><span>Dari ID aktif ke ID</span><input id="to" type="number" value="2" style="width:80px"><input id="amt" type="number" value="250" style="width:120px"><button class="u" onclick="transfer()">Transfer</button></div></section>
+<section id="riwayat"><h2>Pesananku</h2><div class="c scroll"><p id="acc"></p><table><thead><tr><th>No.</th><th>Roti</th><th>Jumlah</th><th>Total</th></tr></thead><tbody id="tx"></tbody></table></div></section></main>
+<main class="w" id="admin" hidden><section class="hero"><div><small>MANAGEMENT AREA</small><h1>Admin Dashboard</h1><p>Kelola dan pantau pesanan toko roti.</p></div><div class="row"><a class="btn" href="#beranda">← Kembali</a><button onclick="aLoad()">↻ Muat ulang</button><button onclick="aSeed()">Isi ulang data awal</button></div></section>
+<div class="g" style="margin-top:22px"><div class="c k"><span>Pesanan berhasil</span><b id="n">–</b></div><div class="c k"><span>Roti terjual</span><b id="qty">–</b></div><div class="c k"><span>Pendapatan</span><b id="rev">–</b></div></div>
+<h2>Status shard</h2><div class="g" id="sh"></div>
+<h2>Data</h2><div class="row"><button class="t on" onclick="tab(this,'/orders')">Semua transaksi</button><button class="t" onclick="tab(this,'/products')">Daftar produk</button><button class="t" onclick="tab(this,'/customers/'+cid.value)">Satu shard</button><button class="t" onclick="tab(this,'/customers')">Scatter-gather</button><button class="t" onclick="tab(this,'/total-balance')">Agregasi saldo</button><label>ID <input id="cid" type="number" value="7" style="width:64px"></label></div>
+<div class="c" style="margin-top:14px"><p id="msg"></p><div class="scroll" id="out"></div></div></main>
+<dialog id="cartBox"><h2 style="margin-top:0">Keranjang</h2><div id="items"></div><h3>Total <span id="sum">Rp 0</span></h3><button class="u" onclick="checkout()">Pesan sekarang</button> <button onclick="cartBox.close()">Tutup</button></dialog><div id="toast" role="status"></div><footer>REMAH Bakery · 3 shard PostgreSQL</footer>
+<script>
+const $=id=>document.getElementById(id),rp=n=>'Rp '+Number(n).toLocaleString('id-ID'),el=(t,x='',c='')=>{const e=document.createElement(t);e.textContent=x;e.className=c;return e};
+let P=[],cart={},timer;
+function toast(m){$('toast').textContent=m;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',3500)}
+async function api(u,b){const r=await fetch(u,b&&{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}),d=await r.json();if(!r.ok)throw Error(d.error||r.status);return d}
+async function shards(){}
+function flash(n){const c=$('s'+n);if(c){c.classList.add('on');setTimeout(()=>c.classList.remove('on'),2000)}}
+function catalog(){const q=$('find').value.toLowerCase(),o=$('sort').value;const L=P.filter(p=>p.name.toLowerCase().includes(q)).sort((a,b)=>o==='low'?a.price-b.price:o==='high'?b.price-a.price:a.id-b.id);
+ $('grid').replaceChildren(...L.map(p=>{const c=el('div','','c'),b=el('button','Tambah ke keranjang');b.onclick=()=>{cart[p.id]=(cart[p.id]||0)+1;draw();toast(p.name+' masuk keranjang')};c.append(el('div',({1:'🍞',2:'🥐',3:'🍩',4:'🧀',5:'🌀',6:'🥖',7:'🥯',8:'🧁',9:'🍫',10:'🍰',11:'🍫',12:'🥨'})[p.id]||'🍞','art'),el('h3',p.name),el('b',rp(p.price),'n'),b);return c}));if(!L.length)$('grid').append(el('p','Tidak ada produk. Coba kata lain atau isi ulang data awal.'))}
+function draw(){let n=0,t=0;$('items').replaceChildren(...Object.entries(cart).map(([id,q])=>{const p=P.find(x=>x.id==id),r=el('p',p.name+' × '+q+' '),b=el('button','−');n+=q;t+=q*p.price;b.onclick=()=>{if(--cart[id]<1)delete cart[id];draw()};r.append(b);return r}));$('count').textContent=n;$('sum').textContent=rp(t)}
+async function account(){try{const c=await api('/customers/'+$('who').value);$('acc').textContent=c.name+' · '+c.region+' · shard '+c.shard+' · saldo '+rp(c.balance);$('tx').replaceChildren(...c.orders.map(o=>{const r=el('tr');[o.id,o.name,o.qty,rp(o.total)].forEach(v=>r.append(el('td',v)));return r}));return c}catch(e){$('acc').textContent='Akun tidak bisa dimuat: '+e.message;$('tx').replaceChildren()}}
+async function checkout(){if(!Object.keys(cart).length)return toast('Keranjang masih kosong');let s;try{for(const[id,q]of Object.entries(cart)){s=(await api('/orders',{customer_id:+$('who').value,product_id:+id,qty:q})).shard;delete cart[id]}cartBox.close();toast('Pesanan tersimpan di shard '+s);flash(s);account()}catch(e){cartBox.close();toast('Pesanan gagal: '+e.message)}draw()}
+async function transfer(){try{const d=await api('/transfer',{from:+$('who').value,to:+$('to').value,amount:+$('amt').value});toast('Transfer berhasil: shard '+d.from_shard+' ke shard '+d.to_shard);await shards();flash(d.from_shard);flash(d.to_shard);account()}catch(e){toast('Transfer gagal: '+e.message)}}
+async function load(){try{P=await api('/products');if(!P.length){await api('/seed',{});P=await api('/products')}}catch(e){P=[];toast('Produk gagal dimuat: '+e.message)}catalog();shards();account()}
+async function seed(){try{await api('/seed',{});cart={};draw();await load();toast('Data awal sudah diisi ulang')}catch(e){toast('Gagal: '+e.message)}}
+load();
+</script>
+<script>
+(()=>{
+const $=i=>document.getElementById(i),rp=n=>'Rp '+Number(n).toLocaleString('id-ID'),el=(t,x='',c='')=>{const e=document.createElement(t);e.textContent=x;e.className=c;return e};
+let url='/orders';
+function show(d){if(d===null||typeof d!=='object')return el('span',d);const t=el('table'),a=Array.isArray(d);
+if(a&&d[0]&&typeof d[0]==='object'){const k=Object.keys(d[0]),h=t.insertRow();k.forEach(x=>h.append(el('th',x)));d.forEach(o=>{const r=t.insertRow();k.forEach(x=>r.insertCell().append(show(o[x])))})}
+else for(const[k,x]of Object.entries(d)){const r=t.insertRow();r.append(el('th',a?+k+1:k));r.insertCell().append(show(x))}return t}
+async function api(u){const r=await fetch(u),d=await r.json();if(!r.ok)throw Error(d.error||'Shard tidak dapat diakses (status '+r.status+')');return d}
+async function data(){const t=performance.now();try{const d=await api(url);$('msg').className='';$('msg').textContent=url+' · '+Math.round(performance.now()-t)+' ms';$('out').replaceChildren(Array.isArray(d)&&!d.length?el('p','Belum ada data.'):show(d))}catch(e){$('msg').className='err';$('msg').textContent=e.message;$('out').replaceChildren()}}
+function tab(b,u){document.querySelectorAll('.t').forEach(x=>x.classList.toggle('on',x===b));url=u;data()}
+async function status(){const[h,s]=await Promise.all([api('/health'),api('/stats').catch(()=>null)]);$('sh').replaceChildren(...h.map((x,i)=>{const c=el('div','','c k');c.append(el('span','Shard '+x.shard),el('b',x.up?'🟢 '+(s?s[i].customers+' pelanggan':'Hidup'):'🔴 Mati'));return c}))}
+async function aLoad(){status().catch(()=>$('sh').textContent='Server tidak bisa dihubungi.');data();try{const o=await api('/orders');$('n').textContent=o.length;$('qty').textContent=o.reduce((a,x)=>a+x.qty,0);$('rev').textContent=rp(o.reduce((a,x)=>a+x.total,0))}catch(e){['n','qty','rev'].forEach(i=>$(i).textContent='–')}}
+async function aSeed(){const r=await fetch('/seed',{method:'POST'});await aLoad(); await load();$('msg').textContent=r.ok?'Data awal terisi.':'Gagal mengisi data (status '+r.status+').'}
+Object.assign(window,{aLoad,aSeed,tab});
+function route(){const on=location.hash==="#admin";document.getElementById("admin").hidden=!on;document.getElementById("shop").hidden=on;if(on){scrollTo(0,0);aLoad()}else if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}}
+addEventListener("hashchange",route);route();})();
+</script>

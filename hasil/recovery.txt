@@ -1,0 +1,9 @@
+after_prepare in-doubt per shard: 1 0 1 
+setelah recovery: 0 0 0 | saldo "balance":"1000" "balance":"1000" {"total":100000,"per_shard":[36000,34000,30000]}
+after_decision in-doubt per shard: 1 0 1 
+setelah recovery: 0 0 0 | saldo "balance":"750" "balance":"1250" {"total":100000,"per_shard":[35750,34000,30250]}
+{"error":"saldo kurang atau akun tidak ada"} | 0 0 0 | "balance":"750" "balance":"1250" {"total":100000,"per_shard":[35750,34000,30250]}
+recovery ROLLBACK tx_656826aa-
+recovery ROLLBACK tx_656826aa-
+recovery COMMIT tx_574bd05f-23
+recovery COMMIT tx_574bd05f-23

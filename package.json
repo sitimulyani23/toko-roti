@@ -1,0 +1,1 @@
+{"name":"toko-terdistribusi","scripts":{"start":"node server.js","bench":"node bench.js"},"dependencies":{"express":"^4","pg":"^8"},"devDependencies":{"autocannon":"^8"}}

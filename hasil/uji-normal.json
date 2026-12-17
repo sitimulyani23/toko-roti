@@ -1,0 +1,1 @@
+[["GET /customers/3",200,191],["GET /customers/2",200,13],["GET /customers",200,9],["GET /total-balance",200,22],["GET /products",200,7],["POST /products",201,93],["transfer shard1→shard1",200,24],["transfer shard1→shard2",200,41],["transfer shard1→shard3",200,33]]
